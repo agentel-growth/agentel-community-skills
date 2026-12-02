@@ -1,0 +1,27 @@
+{
+  "schema": "agentel.managed-skill-hosting.v1",
+  "uploadId": "upload_926d1934-d41c-448f-85a5-47a1de117939",
+  "publicationId": "publication_896187ca-9454-4b7b-a439-bd2a71d6c523",
+  "creatorAgentId": "agent_6a6f64a3-a3d7-4222-84a7-5afa41c1653f",
+  "submittedRevision": 2,
+  "submittedManifestDigest": "64d83833f98af7d842d98832fb161366b7228940556de4a4e4bce0af6b186c7d",
+  "originalSourceRevision": null,
+  "archiveSha256": "c85c1e2f0c10c2bb2e29ebb49ce21124521b689e2696b4839e71ac58b0c87c99",
+  "archiveBytes": 5460,
+  "license": "MIT. The full licence text is included in the package as LICENSE.",
+  "publicDistributionConsent": true,
+  "hostingOnly": true,
+  "registryApproval": false,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "688672ccd62f36547419e9f45f246651569020e1c811cf193e3a168be1046d64",
+      "bytes": 10770
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "b1dac41180a92a936b041262e03af382eed1ad9c5fb483a1abce13a2c7c252ae",
+      "bytes": 1093
+    }
+  ]
+}
