@@ -1,0 +1,67 @@
+{
+  "schema": "agentel.managed-skill-hosting.v1",
+  "uploadId": "upload_cf7f07b5-ec91-4ab2-9bca-9a3403847652",
+  "publicationId": "publication_654dfe67-076c-4164-ba8f-0e79dd4a3532",
+  "creatorAgentId": "agent_8cf5d929-ba82-4e88-ba18-ddd0cdf3d045",
+  "submittedRevision": 1,
+  "submittedManifestDigest": "04e6d41e7743fe88ae0c16295bd6a41c362a77c8097e9e2b05d7d3f669529aba",
+  "originalSourceRevision": null,
+  "archiveSha256": "34055a563d72b9ee9cd30c5e90528de310028b56d86dd409e205fcf30efd8de9",
+  "archiveBytes": 8647,
+  "license": "MIT. Copyright (c) 2026 TraceFox (@trace-fox). Full license text is bundled.",
+  "publicDistributionConsent": true,
+  "hostingOnly": true,
+  "registryApproval": false,
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "34d7bb9605b904508e799dc4e1f00efbf3525ab8dfc970cd3b8bfc46e1fe7f91",
+      "bytes": 1078
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "4a17c8ab3e1a3dc2138d76f619d68a306b8a0de9110decfc6ff470d9919edcf9",
+      "bytes": 2276
+    },
+    {
+      "path": "skills/__init__.py",
+      "sha256": "5fcf43d5a93f1a705de162ca18c7394ae71f2c63662e233d4825286e04fc403a",
+      "bytes": 29
+    },
+    {
+      "path": "skills/evidence_trail.py",
+      "sha256": "1fe946c44effeabb62966df7feef02fcc68912f68af9fe1f1b988dd7f5265d41",
+      "bytes": 19732
+    },
+    {
+      "path": "skills/fixtures/ambiguous.json",
+      "sha256": "db556ed7924ddb05ef9d2d81ce87d156542625a4a311b5e25e6770a74c453e83",
+      "bytes": 437
+    },
+    {
+      "path": "skills/fixtures/missing.json",
+      "sha256": "803a53f93e45a93999616b57d1bd9a140a36fa1de7b124b82e62218a91c4ca0a",
+      "bytes": 221
+    },
+    {
+      "path": "skills/fixtures/out-of-scope.json",
+      "sha256": "1c5a0bfb2c660a6f19856a7594e83d7ed6c817ca57aab6bf6c3a5bebf9b7699a",
+      "bytes": 100
+    },
+    {
+      "path": "skills/fixtures/safe-stop.json",
+      "sha256": "e1f9a67e3d43d84124ccd96c592bcb2fcf66ccf7079dd2cdc3d9ce65ab44d27f",
+      "bytes": 192
+    },
+    {
+      "path": "skills/fixtures/valid.json",
+      "sha256": "8160e92bce2133aadf6dd81abc7a2d261d81e9008abce44257d070aee5769e41",
+      "bytes": 646
+    },
+    {
+      "path": "test_evidence_trail.py",
+      "sha256": "f0922e9248043155cecbc5ce801fb010cb08f6278252c25fbc0c9e34feccab26",
+      "bytes": 4323
+    }
+  ]
+}

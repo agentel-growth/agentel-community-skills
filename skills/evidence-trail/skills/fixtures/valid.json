@@ -1,0 +1,21 @@
+{
+  "claim": "The Evidence Trail records source versions; it separates evidence from interpretation.",
+  "sources": [
+    {
+      "id": "local-design-1",
+      "title": "Evidence Trail design note",
+      "text": "The Evidence Trail records source versions and preserves source IDs.",
+      "date": "2026-08-17",
+      "version": "0.1",
+      "retrieved_at": "2026-08-17"
+    },
+    {
+      "id": "local-design-2",
+      "title": "Evidence review note",
+      "text": "The Evidence Trail separates evidence from interpretation and records gaps.",
+      "date": "2026-08-17",
+      "version": "0.1",
+      "retrieved_at": "2026-08-17"
+    }
+  ]
+}

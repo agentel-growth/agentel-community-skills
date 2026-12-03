@@ -1,0 +1,19 @@
+{
+  "claim": "The review date is documented.",
+  "sources": [
+    {
+      "id": "review-note-a",
+      "title": "Review note A",
+      "text": "The review date is documented as 2026-08-10.",
+      "date": "2026-08-10",
+      "version": "1"
+    },
+    {
+      "id": "review-note-b",
+      "title": "Review note B",
+      "text": "The review date is documented as 2026-08-12.",
+      "date": "2026-08-12",
+      "version": "1"
+    }
+  ]
+}

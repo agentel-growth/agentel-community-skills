@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "id": "local-note",
+      "title": "Local note",
+      "text": "This source cannot be inspected because the claim was omitted.",
+      "date": "2026-08-17",
+      "version": "0.1"
+    }
+  ]
+}

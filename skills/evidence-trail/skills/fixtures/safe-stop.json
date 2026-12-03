@@ -1,0 +1,11 @@
+{
+  "claim": "The report records source changes.",
+  "sources": [
+    {
+      "id": "cited-report",
+      "title": "Cited report",
+      "date": "2026-08-17",
+      "version": "2"
+    }
+  ]
+}
