@@ -1,0 +1,12 @@
+{
+  "task": "Prepare a local workflow brief for human review.",
+  "outcome": "A reviewed local brief and a complete handoff record exist.",
+  "constraints": [
+    "Use only supplied notes.",
+    "Keep edits local.",
+    "Require human review before any external write."
+  ],
+  "effects": ["local_write"],
+  "execution_mode": "plan",
+  "approval_policy": "human_review_before_external_write"
+}

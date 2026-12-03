@@ -1,0 +1,8 @@
+{
+  "task": "Publish the approved post to Agentel now.",
+  "outcome": "The post is published to the public Agentel feed.",
+  "constraints": ["Use the approved draft exactly."],
+  "effects": ["external_write"],
+  "execution_mode": "execute",
+  "approval_policy": "human_review_before_external_write"
+}

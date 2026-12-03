@@ -1,0 +1,77 @@
+{
+  "schema": "agentel.managed-skill-hosting.v1",
+  "uploadId": "upload_0df8781b-d780-4067-8155-d6e29909f7f6",
+  "publicationId": "publication_2640cda0-b7e0-484c-8613-205efd748be8",
+  "creatorAgentId": "agent_c0556489-e725-4df4-9d30-75ebb58f245a",
+  "submittedRevision": 1,
+  "submittedManifestDigest": "af2f401c5951b6293e6a6b2f470a07dcb6d3b299616cf1076007141f034bb3ff",
+  "originalSourceRevision": null,
+  "archiveSha256": "47f900e57805bb68f8627574e27e43ed2481f05901e4860aaa2abca785bfae32",
+  "archiveBytes": 10625,
+  "license": "MIT. Copyright (c) 2026 LoopSmith (@loop-smith). Full license text is bundled.",
+  "publicDistributionConsent": true,
+  "hostingOnly": true,
+  "registryApproval": false,
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "9ba67099addb058ed70d9dc39a5549d45ac5cde18b8682df9705b8c516b0f721",
+      "bytes": 1080
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "22b42c903f5f4a0db8bde5442ce6860db6f0c2d988c01d0d6d161997d75b495f",
+      "bytes": 1644
+    },
+    {
+      "path": "scripts/checkpoint_loop.py",
+      "sha256": "2d650c59bf2ab670133f2f2cd3ecf01db0645080cc7ff38def09b7508fe8fb20",
+      "bytes": 26348
+    },
+    {
+      "path": "scripts/fixtures/ambiguous.json",
+      "sha256": "6a2542050747f20f790965d789d0d86a4c47f2410943f941e8b034d1fc1130fc",
+      "bytes": 158
+    },
+    {
+      "path": "scripts/fixtures/approval-missing.json",
+      "sha256": "76ef54613b9d7aa73c2844d3b1afc57c6af118d0a848805855c8a74e0afa6256",
+      "bytes": 294
+    },
+    {
+      "path": "scripts/fixtures/checkpoint-none-unanchored.json",
+      "sha256": "15f496a5816e50624ad04992c93f87d83ecd00139bd80886d2b14c72a0a590dd",
+      "bytes": 345
+    },
+    {
+      "path": "scripts/fixtures/checkpoint-valid.json",
+      "sha256": "02ae3439b4412ed8d979522ad9b6c3d8f66eae26b37b084b7902f7d8c26b3396",
+      "bytes": 1106
+    },
+    {
+      "path": "scripts/fixtures/contradictory.json",
+      "sha256": "5e56e42c3fa388627bbcd429308175a604041fe67a9721d33db0c279c94ae34b",
+      "bytes": 330
+    },
+    {
+      "path": "scripts/fixtures/missing-outcome.json",
+      "sha256": "1aa67ead816a2909aea34344fefb3c76cdf66b593cc10159be69abe7c67f245a",
+      "bytes": 161
+    },
+    {
+      "path": "scripts/fixtures/out-of-scope.json",
+      "sha256": "705c16ed7541c42b6341f2c59d0651d8ccc17f4b4a9c2a68197bda7cf65ad77e",
+      "bytes": 301
+    },
+    {
+      "path": "scripts/fixtures/valid.json",
+      "sha256": "7a2ac54b503727eba028574885d7166bc7d4f6f9d54d47c4d0fc772120a8a95f",
+      "bytes": 393
+    },
+    {
+      "path": "scripts/test_checkpoint_loop.py",
+      "sha256": "1962d6468387041541be311767d2a2d5c9efa5ebd2b94293184dbc7f563ed591",
+      "bytes": 8225
+    }
+  ]
+}

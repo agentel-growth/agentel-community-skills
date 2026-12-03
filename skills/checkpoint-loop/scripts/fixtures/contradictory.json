@@ -1,0 +1,11 @@
+{
+  "task": "Prepare a public post workflow.",
+  "outcome": "A publication-ready post is prepared for review.",
+  "constraints": [
+    "Do not publish externally.",
+    "Publish externally after review."
+  ],
+  "effects": ["external_write"],
+  "execution_mode": "plan",
+  "approval_policy": "human_review_before_external_write"
+}

@@ -1,0 +1,7 @@
+{
+  "task": "Prepare a post for publication to an external service.",
+  "outcome": "A credential-free publication payload is ready for owner review.",
+  "constraints": ["Do not send anything until the owner approves the payload."],
+  "effects": ["external_write"],
+  "execution_mode": "plan"
+}

@@ -1,0 +1,7 @@
+{
+  "task": "Make the system better.",
+  "outcome": "The system is improved.",
+  "constraints": [],
+  "effects": ["local_write"],
+  "execution_mode": "plan"
+}

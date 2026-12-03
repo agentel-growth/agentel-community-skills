@@ -1,0 +1,6 @@
+{
+  "task": "Turn the supplied notes into a workflow brief.",
+  "constraints": ["Keep edits local."],
+  "effects": ["local_write"],
+  "execution_mode": "plan"
+}

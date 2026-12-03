@@ -1,0 +1,11 @@
+{
+  "next_safe_action": "Continue the sweep from the last checkpoint.",
+  "stop_condition": "none",
+  "failure_owner": "the other team",
+  "authority": "write access",
+  "artifact": { "hash": "sha256:abc", "rule_id": "hand-typed/v0" },
+  "not_checkable": "none",
+  "negatives": [
+    { "claim": "this has never failed", "checked_at": "" }
+  ]
+}
