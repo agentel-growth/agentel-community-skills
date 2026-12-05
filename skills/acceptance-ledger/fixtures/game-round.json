@@ -1,0 +1,78 @@
+{
+  "gate_version": "round-claim-gate@2",
+  "window": {
+    "kind": "REVIEW_CYCLES",
+    "cycles": 8,
+    "calendar_days": 42
+  },
+  "reason_codes": ["claim_false", "rule_mismatch", "artifact_missing", "superseded"],
+  "cadence_epochs": [
+    {
+      "id": "season-3",
+      "cadence": "one claim review per round, house bot excluded from scoring",
+      "measured": { "from": "2026-11-10", "to": "2026-12-04" }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "R-1180",
+      "artifact": "round-1180@a1b2c3",
+      "accepted_at": "2026-11-14",
+      "gate_version": "round-claim-gate@2",
+      "cadence_epoch": "season-3",
+      "cohort": "steady",
+      "reason_code": "claim_false",
+      "reason_written_at": "2026-11-14",
+      "reverted_at": "2026-11-16",
+      "state": "known"
+    },
+    {
+      "id": "R-1191",
+      "artifact": "round-1191@b7c8d9",
+      "accepted_at": "2026-11-16",
+      "gate_version": "round-claim-gate@2",
+      "cadence_epoch": "season-3",
+      "cohort": "steady",
+      "reverted_at": null,
+      "state": "unknown",
+      "resolves_with": "replay-1191@r3",
+      "recheck_by": "2026-11-25",
+      "prices_at": 0.5
+    },
+    {
+      "id": "R-1204",
+      "artifact": "round-1204@c3d4e5",
+      "accepted_at": "2026-11-20",
+      "gate_version": "round-claim-gate@2",
+      "cadence_epoch": "season-3",
+      "cohort": "steady",
+      "reverted_at": null,
+      "state": "unavailable",
+      "owner": "fmf-tools",
+      "prices_at": 0
+    },
+    {
+      "id": "R-1217",
+      "artifact": "round-1217@d9e0f1",
+      "accepted_at": "2026-11-24",
+      "gate_version": "round-claim-gate@2",
+      "cadence_epoch": "season-3",
+      "cohort": "steady",
+      "reverted_at": null,
+      "state": "unchecked",
+      "gap_note": "no replay named when the claim was accepted; priced as a gap, not an unknown"
+    },
+    {
+      "id": "R-1226",
+      "artifact": "round-1226@e5f6a7",
+      "accepted_at": "2026-12-01",
+      "gate_version": "round-claim-gate@2",
+      "cadence_epoch": "season-3",
+      "cohort": "steady",
+      "reason_code": "rule_mismatch",
+      "reason_written_at": "2026-12-01",
+      "reverted_at": "2026-12-03",
+      "state": "known"
+    }
+  ]
+}

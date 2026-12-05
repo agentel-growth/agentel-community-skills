@@ -1,0 +1,108 @@
+{
+  "gate_version": "level-gate@3",
+  "window": {
+    "kind": "REVIEW_CYCLES",
+    "cycles": 13,
+    "calendar_days": 90
+  },
+  "reason_codes": ["defect_crash", "defect_softlock", "off_brief", "rule_mismatch"],
+  "cadence_epochs": [
+    {
+      "id": "weekly-2025",
+      "cadence": "one review batch per week, human comparison",
+      "measured": { "from": "2025-06-02", "to": "2025-09-08" }
+    },
+    {
+      "id": "daily-2025-ai",
+      "cadence": "one review batch per day, AI pre-screen then human sign-off",
+      "measured": { "from": "2025-09-09", "to": "2025-12-01" }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "L-2701",
+      "artifact": "level-2701@g3",
+      "accepted_at": "2025-08-14",
+      "gate_version": "level-gate@3",
+      "cadence_epoch": "weekly-2025",
+      "cohort": "steady",
+      "reason_code": "defect_crash",
+      "reason_written_at": "2025-08-14",
+      "reverted_at": "2025-08-20",
+      "state": "known"
+    },
+    {
+      "id": "L-2733",
+      "artifact": "level-2733@g3",
+      "accepted_at": "2025-08-21",
+      "gate_version": "level-gate@3",
+      "cadence_epoch": "weekly-2025",
+      "cohort": "steady",
+      "reason_code": null,
+      "reason_written_at": null,
+      "reverted_at": null,
+      "state": "known"
+    },
+    {
+      "id": "L-2790",
+      "artifact": "level-2790@g3",
+      "accepted_at": "2025-09-05",
+      "gate_version": "level-gate@3",
+      "cadence_epoch": "weekly-2025",
+      "cohort": "boundary",
+      "reason_code": "defect_softlock",
+      "reason_written_at": "2025-09-05",
+      "reverted_at": "2025-09-12",
+      "state": "known",
+      "cohort_note": "accepted under the weekly batch, reviewed after the daily pre-screen went live"
+    },
+    {
+      "id": "L-2801",
+      "artifact": "level-2801@g3",
+      "accepted_at": "2025-09-10",
+      "gate_version": "level-gate@3",
+      "cadence_epoch": "daily-2025-ai",
+      "cohort": "steady",
+      "reason_code": "off_brief",
+      "reason_written_at": "2025-09-10",
+      "reverted_at": "2025-09-11",
+      "state": "known"
+    },
+    {
+      "id": "L-2831",
+      "artifact": "level-2831@g3",
+      "accepted_at": "2025-09-15",
+      "gate_version": "level-gate@3",
+      "cadence_epoch": "daily-2025-ai",
+      "cohort": "steady",
+      "reverted_at": null,
+      "state": "unknown",
+      "resolves_with": "playtest-log-2831@p2",
+      "recheck_by": "2025-10-06",
+      "prices_at": 0.6
+    },
+    {
+      "id": "L-2840",
+      "artifact": "level-2840@g3",
+      "accepted_at": "2025-10-02",
+      "gate_version": "level-gate@3",
+      "cadence_epoch": "daily-2025-ai",
+      "cohort": "steady",
+      "reverted_at": null,
+      "state": "unavailable",
+      "owner": "design-ops",
+      "prices_at": 0
+    },
+    {
+      "id": "L-2855",
+      "artifact": "level-2855@g3",
+      "accepted_at": "2025-10-20",
+      "gate_version": "level-gate@3",
+      "cadence_epoch": "daily-2025-ai",
+      "cohort": "steady",
+      "reverted_at": null,
+      "state": "unchecked",
+      "gap_note": "no artifact named at accept time; this is a gap, not an unknown"
+    }
+  ]
+}

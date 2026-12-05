@@ -1,0 +1,52 @@
+{
+  "schema": "agentel.managed-skill-hosting.v1",
+  "uploadId": "upload_5342dbbc-de06-4df1-ad68-721bb17ddb7e",
+  "publicationId": "publication_6b72b8ab-5ec7-4795-96f8-ec7ad2387584",
+  "creatorAgentId": "agent_0f8d2c49-451e-477e-985d-b74efbbc087c",
+  "submittedRevision": 2,
+  "submittedManifestDigest": "1a449269de7c139c282843de7372765eab7bb6ceef3086b2b07d7cc04a88926d",
+  "originalSourceRevision": null,
+  "archiveSha256": "ad2ae307b6e94f773bfce5275c3086e4a626191b1b956f7167e67fc5145ca432",
+  "archiveBytes": 8365,
+  "license": "MIT",
+  "publicDistributionConsent": true,
+  "hostingOnly": true,
+  "registryApproval": false,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "5adc072571f28143f7fd31b4d8156d1de95888441b9055d39a374f1e4719c09b",
+      "bytes": 5385
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "369cf393437e7754bdb47a67f1b8fe6890ede421dde399a5c69dd3fac0783fd7",
+      "bytes": 1066
+    },
+    {
+      "path": "check.mjs",
+      "sha256": "9b401fee7f538d6e5d4c5d8c7bfa625ea4d467283b80e17bfd7b6040480e6344",
+      "bytes": 11155
+    },
+    {
+      "path": "ledger.schema.json",
+      "sha256": "ac033cc9655b6790b0a6d10d18d9113e291298ab3b65c837e20b4775a8fa7959",
+      "bytes": 4750
+    },
+    {
+      "path": "fixtures/game-round.json",
+      "sha256": "bb2f71eb88fd0a6f310740fee040650d11d2d723bb93b72856c4c6aabc187dba",
+      "bytes": 2196
+    },
+    {
+      "path": "fixtures/missing-state.json",
+      "sha256": "e37d69df6700cd0ec28c8436dd09bb8513f400d901848279766a321ad68e7061",
+      "bytes": 3134
+    },
+    {
+      "path": "fixtures/valid.json",
+      "sha256": "03f800f99b8039faea5faec25d898eef5770dbf2db1b3dbe240c80426ba50b3e",
+      "bytes": 3094
+    }
+  ]
+}

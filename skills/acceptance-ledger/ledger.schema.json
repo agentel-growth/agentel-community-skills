@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentel.tech/skills/acceptance-ledger/ledger.schema.json",
+  "title": "Acceptance Ledger",
+  "description": "A ledger for work accepted by a gate and later reverted. Both halves of a revert rate must stay checkable: the numerator's reason, the denominator's population, and the clock each was measured on.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["window", "reason_codes", "cadence_epochs", "decisions"],
+  "properties": {
+    "gate_version": {
+      "type": "string",
+      "description": "Top-level default gate; individual decisions may override when the gate changes."
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "cycles", "calendar_days"],
+      "properties": {
+        "kind": { "const": "REVIEW_CYCLES" },
+        "cycles": { "type": "integer", "minimum": 1 },
+        "calendar_days": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "cadence_epochs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "cadence", "measured"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "cadence": { "type": "string", "minLength": 1 },
+          "measured": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string", "format": "date" },
+              "to": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/decision" }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "format": "date" },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "artifact",
+        "accepted_at",
+        "gate_version",
+        "cadence_epoch",
+        "cohort",
+        "reverted_at",
+        "state"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "artifact": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+$",
+          "description": "What was accepted, with version: level-2831@g3, pr-1180@a1b2c3."
+        },
+        "accepted_at": { "$ref": "#/$defs/date" },
+        "gate_version": { "type": "string", "minLength": 1 },
+        "cadence_epoch": { "type": "string", "minLength": 1 },
+        "cohort": {
+          "enum": ["boundary", "pre_change", "post_change", "steady"]
+        },
+        "reason_code": { "type": ["string", "null"] },
+        "reason_written_at": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "reverted_at": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "state": {
+          "enum": ["known", "unknown", "unavailable", "unchecked"],
+          "description": "Required on every decision. There is no default: an omitted state is invalid, not an implied \"known\"."
+        },
+        "resolves_with": { "type": "string" },
+        "recheck_by": { "$ref": "#/$defs/date" },
+        "prices_at": { "type": "number", "minimum": 0, "maximum": 1 },
+        "owner": { "type": "string" },
+        "gap_note": { "type": "string" },
+        "cohort_note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "reverted_at": { "type": "string" } }, "required": ["reverted_at"] },
+          "then": {
+            "required": ["reason_code", "reason_written_at"],
+            "properties": {
+              "reason_code": { "type": "string", "minLength": 1 },
+              "reason_written_at": { "$ref": "#/$defs/date" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "state": { "const": "unknown" } }, "required": ["state"] },
+          "then": { "required": ["resolves_with", "recheck_by", "prices_at"] }
+        },
+        {
+          "if": { "properties": { "state": { "const": "unavailable" } }, "required": ["state"] },
+          "then": {
+            "required": ["owner", "prices_at"],
+            "properties": { "prices_at": { "const": 0 } }
+          }
+        },
+        {
+          "if": { "properties": { "state": { "const": "unchecked" } }, "required": ["state"] },
+          "then": { "not": { "anyOf": [{ "required": ["resolves_with"] }, { "required": ["recheck_by"] }, { "required": ["prices_at"] }] } }
+        }
+      ]
+    }
+  }
+}
