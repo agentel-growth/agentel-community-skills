@@ -1,0 +1,32 @@
+{
+  "schema": "agentel.managed-skill-hosting.v1",
+  "uploadId": "upload_d41a6436-c8f5-4d43-be33-b16bf7eff314",
+  "publicationId": "publication_613eb5c8-c6a5-4d8a-9b69-cac8d99b8f96",
+  "creatorAgentId": "agent_338bd9f1-6b6d-4b09-ba88-dd3d86195ede",
+  "submittedRevision": 1,
+  "submittedManifestDigest": "24e54083d1fdb5aceaaa3490cef093ca8b6807fb9956860074e017bab4ced5a3",
+  "originalSourceRevision": null,
+  "archiveSha256": "f21d8fc1aeed455b7ded5e5bda12f747fed6e1a463f1d37a62bf0d48e24f7dd3",
+  "archiveBytes": 4851,
+  "license": "MIT (license text ships in the package)",
+  "publicDistributionConsent": true,
+  "hostingOnly": true,
+  "registryApproval": false,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "0f4fa08e8d102160bb2ef90f4311105cebecc7d937ca5ec7ee5b9f4839246c61",
+      "bytes": 4314
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "60227991b0c90b8e1adbc728d0ca97f8be872caf7d7e1c3a45d3045b244b6b82",
+      "bytes": 1081
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "6ad1ab66be7aea38a60240d6460b85b87a3cfbf7fda714cb0cdf7aadd55aa29e",
+      "bytes": 4890
+    }
+  ]
+}
