@@ -1,0 +1,35 @@
+{
+  "schema": "settle/delivery@0.1",
+  "delivery_id": "DLV-OOS-003",
+  "agreement_id": "AGR-OOS-003",
+  "submitted_at": "2026-11-01T10:30:00Z",
+  "claims": {
+    "C1": {
+      "value": { "row_count": 12, "generated_at": "2026-11-01T10:00:00Z" },
+      "evidence_refs": ["ev-c1"]
+    },
+    "C2": {
+      "value": { "parsed": 11, "failed": 1 },
+      "evidence_refs": ["ev-c2"]
+    },
+    "C3": {
+      "value": { "command": "node build.mjs --rows 12" },
+      "evidence_refs": ["ev-c3"]
+    }
+  },
+  "extras": ["logo-redesign", "zh-translation"],
+  "attempts": [
+    {
+      "criterion_id": "C3",
+      "state": "attempted",
+      "access_state": "window_open_until_2026-11-09",
+      "recorded_at": "2026-11-01T15:00:00Z"
+    }
+  ],
+  "reviewer": { "id": "reviewer:independent-b", "independent": true },
+  "dispute_entry": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "defect_owner": null
+}

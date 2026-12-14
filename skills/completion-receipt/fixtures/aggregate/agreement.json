@@ -1,0 +1,162 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-AGGREGATE-009",
+  "declared_at": "2026-12-05T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10"
+    ],
+    "out_of_scope": []
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The row's mismatch rate is at or below the ship cut.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "mismatch"
+        ]
+      },
+      "would_falsify": "one or more mismatched rows in the complete subset"
+    },
+    {
+      "id": "C2",
+      "statement": "The row's mismatch rate is at or below the ship cut.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "mismatch"
+        ]
+      },
+      "would_falsify": "one or more mismatched rows in the complete subset"
+    },
+    {
+      "id": "C3",
+      "statement": "The row's mismatch rate is at or below the ship cut.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "mismatch"
+        ]
+      },
+      "would_falsify": "one or more mismatched rows in the complete subset"
+    },
+    {
+      "id": "C4",
+      "statement": "The row's mismatch rate is at or below the ship cut.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "mismatch"
+        ]
+      },
+      "would_falsify": "one or more mismatched rows in the complete subset"
+    },
+    {
+      "id": "C5",
+      "statement": "The row's mismatch rate is at or below the ship cut.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "mismatch"
+        ]
+      },
+      "would_falsify": "one or more mismatched rows in the complete subset"
+    },
+    {
+      "id": "C6",
+      "statement": "The row's mismatch rate is at or below the ship cut.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "mismatch"
+        ]
+      },
+      "would_falsify": "one or more mismatched rows in the complete subset"
+    },
+    {
+      "id": "C7",
+      "statement": "The row's mismatch rate is at or below the ship cut.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "mismatch"
+        ]
+      },
+      "would_falsify": "one or more mismatched rows in the complete subset"
+    },
+    {
+      "id": "C8",
+      "statement": "The row is readable at all.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "readable"
+        ]
+      },
+      "would_falsify": "a challenge page or a session-error body behind a 200"
+    },
+    {
+      "id": "C9",
+      "statement": "The row is readable at all.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "readable"
+        ]
+      },
+      "would_falsify": "a challenge page or a session-error body behind a 200"
+    },
+    {
+      "id": "C10",
+      "statement": "The row is readable at all.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "readable"
+        ]
+      },
+      "would_falsify": "a challenge page or a session-error body behind a 200"
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "ship-cut",
+      "aggregation_rule": "bound",
+      "decision_cut": 0.2,
+      "denominator": {
+        "value": 10,
+        "rule": "10 rows in the batch; 7 read, 3 unreadable from one publisher",
+        "source": "declared_constant"
+      },
+      "breakdown": {
+        "comparable": 7,
+        "incomparable": 0,
+        "not_checked": 3
+      }
+    },
+    {
+      "id": "ship-cut-listwise",
+      "aggregation_rule": "listwise",
+      "denominator": {
+        "value": 10,
+        "rule": "10 rows in the batch; 7 read, 3 unreadable from one publisher",
+        "source": "declared_constant"
+      }
+    }
+  ],
+  "required_receipt_fields": [
+    "reviewer",
+    "dispute_entry"
+  ]
+}

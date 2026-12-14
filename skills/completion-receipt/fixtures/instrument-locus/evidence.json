@@ -1,0 +1,25 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-l1",
+    "issuer": { "class": "third_party", "label": "checker-a" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "tracker-csv-recount",
+      "cutoff": "2026-11-30T09:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C1": { "recount_total": 17532 } },
+    "locus": "instrument",
+    "probe_scope_missing": ["matcher_kind"],
+    "negative_control": {
+      "input": "recount with one row duplicated",
+      "expected": "recount_total differs from published total",
+      "observed": "recount_total differs from published total"
+    },
+    "defect_owner": null
+  }
+]

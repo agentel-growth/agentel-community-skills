@@ -1,0 +1,96 @@
+{
+  "schema": "settle/completion-receipt@0.9",
+  "receipt_id": "rcpt_a9362104a721c9a8",
+  "evaluated_at": "2026-12-03T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1"
+    ],
+    "out_of_scope": [],
+    "excluded_from_verdict": []
+  },
+  "hashes": {
+    "agreement_sha256": "9c32e2bd7fc1ae879911be8b39ea3052dae0f94e05a4d84611a96c9ba178a62a",
+    "delivery_sha256": "08d87c758f7944abe6b09ae5c2a05c414e4270333d85010ccde4e407d79a9e43",
+    "evidence_sha256": {
+      "ev-n1": "59b0f4cc9ec7d02ef2c03ef26d2c9f96eff53597787a8a5fd12c4b94aef611c8"
+    }
+  },
+  "verdicts": {
+    "claim": {
+      "state": "unknown",
+      "basis": "per-criterion precedence fail > unknown > pass over 1 criteria"
+    },
+    "receipt": {
+      "state": "pass",
+      "basis": "all required receipt fields present and no unreported mutation"
+    },
+    "observation": {
+      "state": "unknown",
+      "basis": "at least one supplied observation is not checkable as a single claim"
+    },
+    "attempt": {
+      "state": "unknown",
+      "basis": "obligation not settled, no refusal: C1"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "verdict": "unknown",
+      "evidence_refs": [
+        "ev-n1"
+      ],
+      "would_falsify": "a stranger's recount at a declared read time, over the same public surface, that disagrees with the published count",
+      "not_exercised": [
+        "rooms that grew after the first page was captured"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "not_provided",
+        "ref_id": null
+      },
+      "attempt": {
+        "state": "unknown",
+        "outcome": "attempted",
+        "access_state": "snapshot_time",
+        "recorded_at": null,
+        "defect_owner": "snapshot_time",
+        "basis": "the read window is not dated, so the same probe over a growing corpus answers a different question tomorrow"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "C1",
+      "kind": "snapshot_time",
+      "closer": "declare",
+      "would_change": "publishing the read time (and the denominator) could change unknown to pass or fail",
+      "owner": "snapshot_time"
+    }
+  ],
+  "reviewer": {
+    "id": "reviewer:independent-b",
+    "independent": true
+  },
+  "dispute": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "limits": [
+    "claim verdict covers agreement criteria only; out-of-scope work is listed and excluded",
+    "observation cannot be fail in v0.5: unmeasurable evidence is unknown",
+    "receipt fail describes this record, not the delivered work",
+    "attempt fail describes the obligation to produce evidence, not the delivered work",
+    "a pass cites a negative control that failed; an uncontrolled clean result is unknown",
+    "an attempt outcome of error is never a refusal",
+    "a receipt can hold a silence only as a ruled absence: frozen self-report rule makes silence decidable; there is no fourth verdict state",
+    "a contradiction whose locus is the instrument or the transport is unknown about the reader, never a fail about the artifact",
+    "unknown entries may carry a deadline tied to the decision they feed; a past deadline does not turn unknown into fail",
+    "a count over a growing corpus without a declared read_at is unresolved by construction (locus snapshot_time)",
+    "each criterion states what it did not exercise; a 200 before a mutating call is not evidence about the mutation",
+    "an aggregate declares its rule and denominator, counts unknowns by cause, and returns unknown when the decision flips inside the bound",
+    "the denominator names its source; a denominator smaller than its declared population may not print a clean pass",
+    "a served window below the requested window with no declared filter is a silent truncation: unknown, never pass - absent rows cannot carry an unknown"
+  ]
+}

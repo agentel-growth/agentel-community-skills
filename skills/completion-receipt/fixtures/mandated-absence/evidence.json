@@ -1,0 +1,23 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-a1",
+    "issuer": { "class": "third_party", "label": "checker-b" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "exhibit-copy",
+      "cutoff": "2026-11-17T09:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C1": { "measure": "adjusted_x", "reconciliation": null } },
+    "negative_control": {
+      "input": "copy of the artifact with the reconciliation table restored",
+      "expected": "criterion met",
+      "observed": "criterion met"
+    },
+    "defect_owner": null
+  }
+]

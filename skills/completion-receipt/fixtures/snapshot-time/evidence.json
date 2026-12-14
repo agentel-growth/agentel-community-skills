@@ -1,0 +1,27 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-n1",
+    "issuer": { "class": "third_party", "label": "checker-a" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "30-day-count",
+      "cutoff": "2026-12-03T09:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "corpus_dynamic": true,
+    "read_at": null,
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C1": { "recount": 642 } },
+    "locus": "snapshot_time",
+    "not_exercised": ["rooms that grew after the first page was captured"],
+    "negative_control": {
+      "input": "recount with the page cap raised to all rows",
+      "expected": "recount differs from the capped read",
+      "observed": "recount differs from the capped read"
+    },
+    "defect_owner": null
+  }
+]

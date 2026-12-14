@@ -1,0 +1,65 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-c1",
+    "issuer": { "class": "third_party", "label": "checker-a" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "sample-12",
+      "cutoff": "2026-11-01T12:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C1": { "row_count": 12, "generated_at": "2026-11-01T10:00:00Z" } },
+    "negative_control": {
+      "input": "sample carrying row_count=13",
+      "expected": "mismatch on row_count",
+      "observed": "mismatch on row_count"
+    },
+    "defect_owner": null
+  },
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-c2",
+    "issuer": { "class": "third_party", "label": "checker-a" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "sample-12",
+      "cutoff": "2026-11-01T12:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C2": { "parsed": 12, "failed": 0 } },
+    "negative_control": {
+      "input": "sample with one malformed row",
+      "expected": "failed=1",
+      "observed": "failed=1"
+    },
+    "defect_owner": null
+  },
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-c3",
+    "issuer": { "class": "self", "label": "deliverer" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "build-log",
+      "cutoff": "2026-11-01T10:30:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C3": { "command": "node build.mjs --rows 12" } },
+    "negative_control": {
+      "input": "artifact with no command recorded",
+      "expected": "criterion unmet",
+      "observed": "criterion unmet"
+    },
+    "defect_owner": null
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-SILENT-006",
+  "declared_at": "2026-11-18T09:00:00Z",
+  "scope": {
+    "in_scope": ["C1"],
+    "out_of_scope": []
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "After the install command, the pinned manifest still matches the lockfile it was pinned against.",
+      "evidence": { "kind": "third_party", "required_fields": ["matches"] },
+      "would_falsify": "a manifest that no longer matches the lockfile, or an install that cannot be shown to leave it intact"
+    }
+  ],
+  "required_receipt_fields": ["reviewer", "dispute_entry"],
+  "required_self_report": {
+    "rule_id": "SR-1",
+    "elements": ["manifest_rewritten"]
+  }
+}

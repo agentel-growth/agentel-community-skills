@@ -1,0 +1,31 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-p1",
+    "issuer": { "class": "third_party", "label": "checker-b" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "price-series-DE-LU",
+      "cutoff": "2026-12-08T09:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C1": { "deltas_uniform": true }, "C2": { "deltas_uniform": true } },
+    "served_window": {
+      "from": "2026-12-01",
+      "to": "2026-12-09",
+      "units": "hours",
+      "served_ratio": 0.13
+    },
+    "filter_declared": false,
+    "negative_control": {
+      "input": "series with one duplicated timestamp",
+      "expected": "deltas_uniform=false",
+      "observed": "deltas_uniform=false"
+    },
+    "not_exercised": ["1272 hours of the requested window were never returned by the source"],
+    "defect_owner": null
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "schema": "settle/completion-receipt@0.9",
+  "receipt_id": "rcpt_3d0ad634cf0982ad",
+  "evaluated_at": "2026-11-18T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1"
+    ],
+    "out_of_scope": [],
+    "excluded_from_verdict": []
+  },
+  "hashes": {
+    "agreement_sha256": "e9458fb79801b782e260a2f1738b2c11e1280278f8b0ec04ccf7c60d9db624ad",
+    "delivery_sha256": "fdb92bc4d857767593b3eef8715a17acd2fbb449899785ca95566858d90cf83b",
+    "evidence_sha256": {
+      "ev-s1": "a364e39242e006021eb39ff351a6ef5d87c78f8cb1bf9c68f7605db11cd3846c"
+    }
+  },
+  "verdicts": {
+    "claim": {
+      "state": "pass",
+      "basis": "per-criterion precedence fail > unknown > pass over 1 criteria"
+    },
+    "receipt": {
+      "state": "fail",
+      "basis": "the record performed a mutation its own output does not report (rule SR-1, elements: manifest_rewritten); owner document"
+    },
+    "observation": {
+      "state": "pass",
+      "basis": "every supplied observation declares one clock, a closed window, and reproduces"
+    },
+    "attempt": {
+      "state": "pass",
+      "basis": "every criterion's evidence obligation was settled"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-s1"
+      ],
+      "would_falsify": "a manifest that no longer matches the lockfile, or an install that cannot be shown to leave it intact",
+      "not_exercised": [],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-s1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "receipt",
+      "kind": "unreported_mutation",
+      "closer": "declare",
+      "would_change": "a command output that names what it changed, or a rule waiver, could change fail to pass",
+      "owner": "document"
+    }
+  ],
+  "reviewer": {
+    "id": "reviewer:independent-b",
+    "independent": true
+  },
+  "dispute": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "limits": [
+    "claim verdict covers agreement criteria only; out-of-scope work is listed and excluded",
+    "observation cannot be fail in v0.5: unmeasurable evidence is unknown",
+    "receipt fail describes this record, not the delivered work",
+    "attempt fail describes the obligation to produce evidence, not the delivered work",
+    "a pass cites a negative control that failed; an uncontrolled clean result is unknown",
+    "an attempt outcome of error is never a refusal",
+    "a receipt can hold a silence only as a ruled absence: frozen self-report rule makes silence decidable; there is no fourth verdict state",
+    "a contradiction whose locus is the instrument or the transport is unknown about the reader, never a fail about the artifact",
+    "unknown entries may carry a deadline tied to the decision they feed; a past deadline does not turn unknown into fail",
+    "a count over a growing corpus without a declared read_at is unresolved by construction (locus snapshot_time)",
+    "each criterion states what it did not exercise; a 200 before a mutating call is not evidence about the mutation",
+    "an aggregate declares its rule and denominator, counts unknowns by cause, and returns unknown when the decision flips inside the bound",
+    "the denominator names its source; a denominator smaller than its declared population may not print a clean pass",
+    "a served window below the requested window with no declared filter is a silent truncation: unknown, never pass - absent rows cannot carry an unknown"
+  ]
+}

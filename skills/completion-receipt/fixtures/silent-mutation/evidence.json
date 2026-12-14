@@ -1,0 +1,25 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-s1",
+    "issuer": { "class": "third_party", "label": "checker-b" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "install-then-diff",
+      "cutoff": "2026-11-18T09:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C1": { "matches": true } },
+    "negative_control": {
+      "input": "pinned manifest edited by hand before the diff",
+      "expected": "matches=false",
+      "observed": "matches=false"
+    },
+    "mutation_observed": true,
+    "reports_mutation": false,
+    "defect_owner": null
+  }
+]

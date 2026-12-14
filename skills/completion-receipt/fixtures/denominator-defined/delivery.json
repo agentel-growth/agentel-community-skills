@@ -1,0 +1,18 @@
+{
+  "schema": "settle/delivery@0.1",
+  "delivery_id": "DLV-DENOMINATOR-010",
+  "agreement_id": "AGR-DENOMINATOR-010",
+  "submitted_at": "2026-12-07T10:00:00Z",
+  "claims": {
+    "C1": { "value": { "caption_used": "Adjusted EBITDA" }, "evidence_refs": ["ev-d1"] },
+    "C2": { "value": { "caption_used": "Adjusted EBITDA" }, "evidence_refs": ["ev-d1"] },
+    "C3": { "value": { "caption_used": "Adjusted EBITDA" }, "evidence_refs": ["ev-d1"] }
+  },
+  "extras": [],
+  "reviewer": { "id": "reviewer:independent-b", "independent": true },
+  "dispute_entry": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "defect_owner": null
+}

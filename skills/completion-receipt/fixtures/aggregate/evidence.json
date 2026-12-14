@@ -1,0 +1,32 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-g1",
+    "issuer": { "class": "third_party", "label": "checker-b" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "batch-10-rows",
+      "cutoff": "2026-12-05T09:30:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": {
+      "C1": { "mismatch": false },
+      "C2": { "mismatch": false },
+      "C3": { "mismatch": false },
+      "C4": { "mismatch": false },
+      "C5": { "mismatch": false },
+      "C6": { "mismatch": false },
+      "C7": { "mismatch": false }
+    },
+    "negative_control": {
+      "input": "row with one field altered before the comparison",
+      "expected": "mismatch=true",
+      "observed": "mismatch=true"
+    },
+    "not_exercised": ["rows 8-10 sit behind a challenge page at one publisher"],
+    "defect_owner": null
+  }
+]

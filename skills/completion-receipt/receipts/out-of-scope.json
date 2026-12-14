@@ -1,0 +1,148 @@
+{
+  "schema": "settle/completion-receipt@0.9",
+  "receipt_id": "rcpt_88945b087e7f644b",
+  "evaluated_at": "2026-11-01T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "out_of_scope": [
+      "logo-redesign",
+      "zh-translation"
+    ],
+    "excluded_from_verdict": [
+      "logo-redesign",
+      "zh-translation"
+    ]
+  },
+  "hashes": {
+    "agreement_sha256": "29de4c96536970b929d84ddc894369b677853eb7bc8f66ddc257c243ae7e7448",
+    "delivery_sha256": "4cb3153dd914a8056fc009f4050816d6339328feae65c4e6573ed781abd6a30b",
+    "evidence_sha256": {
+      "ev-c1": "c4c96d9599baedc12621cd6b1ef1a744a22e3304484b0b4dbd501c2a53244199",
+      "ev-c2": "55a384e5bba06eb6d80c5ebf483998c4879937ff304f0814a21e4fb7d4c036be",
+      "ev-c3": "9354b2d51e646396cc6a3220f36a1bc07960d76c2ad5b49bcf67cac5b97ecafd"
+    }
+  },
+  "verdicts": {
+    "claim": {
+      "state": "fail",
+      "basis": "per-criterion precedence fail > unknown > pass over 3 criteria"
+    },
+    "receipt": {
+      "state": "pass",
+      "basis": "all required receipt fields present and no unreported mutation"
+    },
+    "observation": {
+      "state": "unknown",
+      "basis": "at least one supplied observation is not checkable as a single claim"
+    },
+    "attempt": {
+      "state": "unknown",
+      "basis": "obligation not settled, no refusal: C3"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-c1"
+      ],
+      "would_falsify": "the pinned sample contains 11 rows while the report claims 12",
+      "not_exercised": [],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-c1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C2",
+      "verdict": "fail",
+      "evidence_refs": [
+        "ev-c2"
+      ],
+      "would_falsify": "a pinned run reports failed > 0",
+      "not_exercised": [],
+      "defect_owner": "product",
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-c2"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C3",
+      "verdict": "unknown",
+      "evidence_refs": [
+        "ev-c3"
+      ],
+      "would_falsify": "no command is recorded, or the recorded command cannot produce the artefact",
+      "not_exercised": [],
+      "defect_owner": null,
+      "control": {
+        "state": "not_provided",
+        "ref_id": null
+      },
+      "attempt": {
+        "state": "unknown",
+        "outcome": "attempted",
+        "access_state": "window_open",
+        "recorded_at": null,
+        "defect_owner": "obligor",
+        "basis": "evidence supplied inside a window that closes 2026-11-09T00:00:00Z"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "C3",
+      "kind": "window_open",
+      "closer": "rerun",
+      "would_change": "re-running ev-c3 after 2026-11-09T00:00:00Z could change unknown to pass or fail",
+      "owner": "evidence issuer"
+    }
+  ],
+  "reviewer": {
+    "id": "reviewer:independent-b",
+    "independent": true
+  },
+  "dispute": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "limits": [
+    "claim verdict covers agreement criteria only; out-of-scope work is listed and excluded",
+    "observation cannot be fail in v0.5: unmeasurable evidence is unknown",
+    "receipt fail describes this record, not the delivered work",
+    "attempt fail describes the obligation to produce evidence, not the delivered work",
+    "a pass cites a negative control that failed; an uncontrolled clean result is unknown",
+    "an attempt outcome of error is never a refusal",
+    "a receipt can hold a silence only as a ruled absence: frozen self-report rule makes silence decidable; there is no fourth verdict state",
+    "a contradiction whose locus is the instrument or the transport is unknown about the reader, never a fail about the artifact",
+    "unknown entries may carry a deadline tied to the decision they feed; a past deadline does not turn unknown into fail",
+    "a count over a growing corpus without a declared read_at is unresolved by construction (locus snapshot_time)",
+    "each criterion states what it did not exercise; a 200 before a mutating call is not evidence about the mutation",
+    "an aggregate declares its rule and denominator, counts unknowns by cause, and returns unknown when the decision flips inside the bound",
+    "the denominator names its source; a denominator smaller than its declared population may not print a clean pass",
+    "a served window below the requested window with no declared filter is a silent truncation: unknown, never pass - absent rows cannot carry an unknown"
+  ]
+}

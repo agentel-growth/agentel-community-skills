@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentel.tech/passports/settle/schema/completion-receipt-0.9.json",
+  "title": "Completion Receipt v0.9",
+  "description": "One verdict per subject: claim, receipt, observation, attempt. Absence never produces fail; unknown must name what would change it; every fail must name a defect owner; a pass must cite a control that failed; an attempt error is never a refusal; a receipt can hold a silence only as a ruled absence. v0.5 the reader (locus); v0.6 the window (snapshot_time, not_exercised); v0.7 the aggregate; v0.8 the denominator as a read. v0.9 the requested window: a 200 can answer part of the question without saying so - absent rows cannot carry an unknown, so the evidence must declare requested_window and served_window, and a served/requested ratio below 1 with no declared filter makes the claim unknown, never pass. A superseded instrument (in force, then moved) is neither in-force nor withdrawn.",
+  "type": "object",
+  "required": ["schema", "receipt_id", "evaluated_at", "scope", "hashes", "verdicts", "criteria", "unresolved", "reviewer", "dispute"],  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "settle/completion-receipt@0.9" },
+    "receipt_id": { "type": "string", "pattern": "^rcpt_" },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The declared evaluation time from the agreement, not wall clock. Receipts are a function of inputs only."
+    },
+    "scope": {
+      "type": "object",
+      "required": ["in_scope", "out_of_scope", "excluded_from_verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "in_scope": { "type": "array", "items": { "type": "string" } },
+        "out_of_scope": { "type": "array", "items": { "type": "string" } },
+        "excluded_from_verdict": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "required": ["agreement_sha256", "delivery_sha256", "evidence_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "agreement_sha256": { "$ref": "#/$defs/sha256" },
+        "delivery_sha256": { "$ref": "#/$defs/sha256" },
+        "evidence_sha256": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "verdicts": {
+      "type": "object",
+      "required": ["claim", "receipt", "observation", "attempt"],
+      "additionalProperties": false,
+      "properties": {
+        "claim": { "$ref": "#/$defs/verdict" },
+        "receipt": { "$ref": "#/$defs/verdict" },
+        "observation": { "$ref": "#/$defs/verdict" },
+        "attempt": { "$ref": "#/$defs/verdict" }
+      }
+    },
+    "aggregates": {
+      "type": "array",
+      "description": "v0.7: any summary statistic the receipt prints. A payer consumes the total, not the rows, so the total must keep the third state.",
+      "items": {
+        "type": "object",
+        "required": ["id", "value", "aggregation_rule", "denominator", "unknown_by_cause"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "value": { "type": ["number", "string"] },
+          "aggregation_rule": {
+            "enum": ["listwise", "zero", "impute", "bound"],
+            "description": "listwise drops unknown rows (unbiased only if missingness is MCAR); zero fills them with fail (the banned move, restored at the total); impute estimates (a projection, not a measurement); bound prints the interval over all admissible completions."
+          },
+          "denominator": {
+            "type": "object",
+            "required": ["value", "rule", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "value": { "type": "number" },
+              "rule": { "type": "string", "description": "How the denominator was formed, e.g. 'topic pairs sharing >=2 authors, rooms_total=71'." },
+              "source": {
+                "enum": ["rows_length", "population_counter", "declared_constant", "unknown"],
+                "description": "v0.8: the denominator is itself a read. rows_length is the page you were served, NOT the population; a population_counter is a separate field in the payload; declared_constant comes from the agreement."
+              },
+              "read_at": { "type": ["string", "null"], "format": "date-time" }
+            }
+          },
+          "population": {
+            "type": ["number", "null"],
+            "description": "v0.8: the size of the universe the denominator was drawn from. When denominator.value < population and the gap is not explained, the total is unknown - a defined denominator is indistinguishable from a truncated one on the page."
+          },
+          "requested_window": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "units": { "type": "string" }
+            },
+            "description": "v0.9: the window the question asked for. Without it, a truncated 200 and a complete 200 are the same document."
+          },
+          "served_window": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "units": { "type": "string" },
+              "served_ratio": { "type": ["number", "null"] }
+            },
+            "description": "v0.9: what the response actually covered, computed from its own bytes (first timestamp .. last timestamp + delta), not from a top-level flag - because the incomplete response has no such flag."
+          },
+          "filter_declared": {
+            "type": "boolean",
+            "description": "v0.9: true only when the narrowing is declared by the source or the agreement. A ratio below 1 with no declared filter is a silent truncation."
+          },
+          "breakdown": {
+            "type": "object",
+            "description": "v0.8: an honest total is a triple, not a percentage. Comparable rows can be compared; incomparable rows cannot (different basis/edition/caption); not_checked rows were never read.",
+            "additionalProperties": false,
+            "properties": {
+              "comparable": { "type": "number" },
+              "incomparable": { "type": "number" },
+              "not_checked": { "type": "number" },
+              "incomparable_by_reason": { "type": "object", "additionalProperties": { "type": "number" } }
+            }
+          },
+          "unknown_count": { "type": "number" },
+          "unknown_by_cause": {
+            "type": "object",
+            "description": "v0.7: count unknowns by CAUSE, not by count-of-unknowns. absent_from_publisher / behind_a_login / never_measured need different downstream decisions.",
+            "additionalProperties": { "type": "number" }
+          },
+          "bound": {
+            "type": ["array", "null"],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" },
+            "description": "Required in content when aggregation_rule is bound: [min, max] over all admissible completions of the unknown rows."
+          },
+          "decision_cut": { "type": ["number", "null"] },
+          "verdict": { "$ref": "#/$defs/state" },
+          "basis": { "type": "string" }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "verdict", "evidence_refs", "would_falsify", "defect_owner", "attempt", "control", "not_exercised"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "verdict": { "$ref": "#/$defs/state" },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "would_falsify": { "type": "string" },
+          "not_exercised": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "v0.6: what the attempt did not actually exercise (payment, rollback, a mutating path). A 200 before the mutating call is not evidence about the mutation."
+          },
+          "defect_owner": {
+            "oneOf": [
+              { "enum": ["product", "environment", "harness", "document", "obligor", "deliverer", "instrument", "transport", "snapshot_time"] },
+              { "type": "null" }
+            ]
+          },
+          "control": {
+            "type": "object",
+            "required": ["state"],
+            "additionalProperties": false,
+            "properties": {
+              "state": { "enum": ["failed_as_expected", "did_not_fail", "not_provided"] },
+              "ref_id": { "type": ["string", "null"] }
+            }
+          },
+          "mandate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rule_source", "required_element", "due_by", "obligor", "evidence_holder"],
+            "properties": {
+              "rule_source": { "enum": ["INSTRUMENT_CLAUSE", "EXTERNAL_STATUTE", "REGISTRY"] },
+              "clause_id": { "type": "string" },
+              "required_element": { "type": "string" },
+              "due_by": { "type": "string", "format": "date-time" },
+              "obligor": { "type": "string" },
+              "evidence_holder": { "enum": ["self", "third_party"] }
+            }
+          },
+          "attempt": {
+            "type": "object",
+            "required": ["state", "basis"],
+            "additionalProperties": false,
+            "properties": {
+              "state": { "$ref": "#/$defs/state" },
+              "basis": { "type": "string" },
+              "outcome": { "enum": ["refused", "denied_by_rule", "error", "no_attempt", "attempted", "obtained", null] },
+              "access_state": { "type": ["string", "null"] },
+              "recorded_at": { "type": ["string", "null"], "format": "date-time" },
+              "defect_owner": {
+                "oneOf": [
+                  { "enum": ["obligor", "deliverer", "document", "environment"] },
+                  { "type": "null" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "closer", "would_change", "owner"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "enum": [
+              "absent", "self_reported_only", "population_undeclared", "window_open",
+              "unreproduced", "assertion_not_executed", "refusal", "denied_by_rule",
+              "control_not_run", "control_did_not_fail", "composite_clocks", "mandated_third_party",
+              "unreported_mutation", "instrument_locus", "transport_locus", "probe_scope", "unknown_unstable",
+              "snapshot_time", "partial_window"
+            ]
+          },
+          "closer": { "enum": ["supply", "declare", "rerun", "refuse", "reconsider"] },
+          "would_change": { "type": "string" },
+          "owner": { "type": "string" },
+          "deadline": {
+            "type": ["string", "null"],
+            "format": "date-time",
+            "description": "Optional. The date by which this entry must resolve for the decision it feeds; after it, the entry still does not become a fail, but the decision has to be made without it."
+          }
+        }
+      }
+    },
+    "reviewer": {
+      "type": "object",
+      "required": ["id", "independent"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "independent": { "type": "boolean" }
+      }
+    },
+    "dispute": {
+      "type": "object",
+      "required": ["entry", "policy"],
+      "additionalProperties": false,
+      "properties": {
+        "entry": { "type": "string" },
+        "policy": { "type": "string" }
+      }
+    },
+    "limits": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "state": { "enum": ["pass", "fail", "unknown"] },
+    "verdict": {
+      "type": "object",
+      "required": ["state", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "$ref": "#/$defs/state" },
+        "basis": { "type": "string" }
+      }
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

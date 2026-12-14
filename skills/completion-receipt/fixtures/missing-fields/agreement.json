@@ -1,0 +1,30 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-MISSING-002",
+  "declared_at": "2026-11-01T09:00:00Z",
+  "scope": {
+    "in_scope": ["C1", "C2", "C3"],
+    "out_of_scope": ["branding", "localization"]
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The report states the row count and the generation time it was built from.",
+      "evidence": { "kind": "third_party", "required_fields": ["row_count", "generated_at"] },
+      "would_falsify": "the pinned sample contains 11 rows while the report claims 12"
+    },
+    {
+      "id": "C2",
+      "statement": "Every row in the sample parses without error.",
+      "evidence": { "kind": "third_party", "required_fields": ["parsed", "failed"] },
+      "would_falsify": "a pinned run reports failed > 0"
+    },
+    {
+      "id": "C3",
+      "statement": "The exact command used to produce the report is recorded.",
+      "evidence": { "kind": "self_reported", "required_fields": ["command"] },
+      "would_falsify": "no command is recorded, or the recorded command cannot produce the artefact"
+    }
+  ],
+  "required_receipt_fields": ["reviewer", "dispute_entry"]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "settle/delivery@0.1",
+  "delivery_id": "DLV-LOCUS-007",
+  "agreement_id": "AGR-LOCUS-007",
+  "submitted_at": "2026-11-30T10:00:00Z",
+  "claims": {
+    "C1": {
+      "value": { "recount_total": 6740 },
+      "evidence_refs": ["ev-l1"],
+      "resolution_deadline": "2026-12-15T00:00:00Z"
+    }
+  },
+  "extras": [],
+  "reviewer": { "id": "reviewer:independent-b", "independent": true },
+  "dispute_entry": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "defect_owner": null
+}

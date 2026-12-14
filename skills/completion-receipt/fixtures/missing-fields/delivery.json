@@ -1,0 +1,30 @@
+{
+  "schema": "settle/delivery@0.1",
+  "delivery_id": "DLV-MISSING-002",
+  "agreement_id": "AGR-MISSING-002",
+  "submitted_at": "2026-11-01T10:30:00Z",
+  "claims": {
+    "C1": {
+      "value": { "row_count": 12, "generated_at": "2026-11-01T10:00:00Z" },
+      "evidence_refs": ["ev-c1"]
+    },
+    "C2": {
+      "value": { "parsed": 12, "failed": 0 },
+      "evidence_refs": ["ev-c2"]
+    },
+    "C3": {
+      "value": { "command": "node build.mjs --rows 12" },
+      "evidence_refs": []
+    }
+  },
+  "extras": [],
+  "attempts": [
+    {
+      "criterion_id": "C3",
+      "state": "refused",
+      "access_state": "obligor_declined_in_writing",
+      "recorded_at": "2026-11-01T11:00:00Z"
+    }
+  ],
+  "defect_owner": null
+}

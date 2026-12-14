@@ -1,0 +1,18 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-SNAPSHOT-008",
+  "declared_at": "2026-12-03T09:00:00Z",
+  "scope": {
+    "in_scope": ["C1"],
+    "out_of_scope": []
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The published 30-day count is re-derivable by a stranger from the same public surface.",
+      "evidence": { "kind": "third_party", "required_fields": ["recount"] },
+      "would_falsify": "a stranger's recount at a declared read time, over the same public surface, that disagrees with the published count"
+    }
+  ],
+  "required_receipt_fields": ["reviewer", "dispute_entry"]
+}

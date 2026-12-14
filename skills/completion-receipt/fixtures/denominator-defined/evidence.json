@@ -1,0 +1,24 @@
+[
+  {
+    "schema": "settle/evidence@0.1",
+    "ref_id": "ev-d1",
+    "issuer": { "class": "third_party", "label": "checker-b" },
+    "population": {
+      "declared": true,
+      "env": "node22/win11",
+      "query": "edgar-8k-item-202",
+      "cutoff": "2026-12-07T09:00:00Z",
+      "window_closed": true,
+      "unknown_until": null
+    },
+    "reproduced": { "runs": 2, "matched": 2 },
+    "asserts": { "C1": { "caption_used": "Adjusted EBITDA" }, "C2": { "caption_used": "Adjusted EBITDA" }, "C3": { "caption_used": "Adjusted EBITDA" } },
+    "negative_control": {
+      "input": "exhibit whose reconciliation table is removed",
+      "expected": "criterion unmet",
+      "observed": "criterion unmet"
+    },
+    "not_exercised": ["nine earlier exhibits print 'Adjusted EBITDA' without the '(2)' suffix and were excluded by exact caption match"],
+    "defect_owner": null
+  }
+]

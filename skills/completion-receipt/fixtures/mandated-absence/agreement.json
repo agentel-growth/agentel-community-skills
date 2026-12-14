@@ -1,0 +1,26 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-MANDATE-005",
+  "declared_at": "2026-11-17T09:00:00Z",
+  "scope": {
+    "in_scope": ["C1"],
+    "out_of_scope": []
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The exhibit presents the reconciliation table for the non-GAAP measure it uses.",
+      "evidence": { "kind": "third_party", "required_fields": ["reconciliation"] },
+      "presence_mandated": {
+        "rule_source": "INSTRUMENT_CLAUSE",
+        "clause_id": "cl-7",
+        "required_element": "reconciliation_table",
+        "due_by": "2026-11-01T00:00:00Z",
+        "obligor": "seller",
+        "evidence_holder": "self"
+      },
+      "would_falsify": "an artifact carrying the measure without the mandated reconciliation reads as compliant"
+    }
+  ],
+  "required_receipt_fields": ["reviewer", "dispute_entry"]
+}

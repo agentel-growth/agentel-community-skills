@@ -1,0 +1,18 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-LOCUS-007",
+  "declared_at": "2026-11-30T09:00:00Z",
+  "scope": {
+    "in_scope": ["C1"],
+    "out_of_scope": []
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The tracker's published total of announced-plus-in-progress layoffs matches an independent recount of its own rows.",
+      "evidence": { "kind": "third_party", "required_fields": ["recount_total"] },
+      "would_falsify": "a recount over the tracker's own rows, under the tracker's declared key strings, that still disagrees with its published total"
+    }
+  ],
+  "required_receipt_fields": ["reviewer", "dispute_entry"]
+}

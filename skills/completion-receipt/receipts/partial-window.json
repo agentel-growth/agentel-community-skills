@@ -1,0 +1,128 @@
+{
+  "schema": "settle/completion-receipt@0.9",
+  "receipt_id": "rcpt_39d19ccfb2e9878d",
+  "evaluated_at": "2026-12-08T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1",
+      "C2"
+    ],
+    "out_of_scope": [],
+    "excluded_from_verdict": []
+  },
+  "hashes": {
+    "agreement_sha256": "a545ee3936d237168a35cea087ed7f97b68697b6c1f27dedede17178350a280c",
+    "delivery_sha256": "197c12a9d612c7c725be700e3ebeb08a9c91376a0f4bfc2b6acb5fbdb5e2f700",
+    "evidence_sha256": {
+      "ev-p1": "734e5c590bd120d8486afc53ac3510d6bf4835be56eadd84f20417be4a00381d"
+    }
+  },
+  "verdicts": {
+    "claim": {
+      "state": "unknown",
+      "basis": "per-criterion precedence fail > unknown > pass over 2 criteria"
+    },
+    "receipt": {
+      "state": "pass",
+      "basis": "all required receipt fields present and no unreported mutation"
+    },
+    "observation": {
+      "state": "unknown",
+      "basis": "at least one supplied observation is not checkable as a single claim"
+    },
+    "attempt": {
+      "state": "unknown",
+      "basis": "obligation not settled, no refusal: C1, C2"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "verdict": "unknown",
+      "evidence_refs": [
+        "ev-p1"
+      ],
+      "would_falsify": "a non-uniform delta or a gap between the first and last served timestamp",
+      "not_exercised": [
+        "1272 hours of the requested window were never returned by the source"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-p1"
+      },
+      "attempt": {
+        "state": "unknown",
+        "outcome": "attempted",
+        "access_state": "partial_window",
+        "recorded_at": null,
+        "defect_owner": "instrument",
+        "basis": "the response covered 2026-12-01..2026-12-09 of a requested 2026-12-01..2027-01-31"
+      }
+    },
+    {
+      "id": "C2",
+      "verdict": "unknown",
+      "evidence_refs": [
+        "ev-p1"
+      ],
+      "would_falsify": "a non-uniform delta or a gap between the first and last served timestamp",
+      "not_exercised": [
+        "1272 hours of the requested window were never returned by the source"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-p1"
+      },
+      "attempt": {
+        "state": "unknown",
+        "outcome": "attempted",
+        "access_state": "partial_window",
+        "recorded_at": null,
+        "defect_owner": "instrument",
+        "basis": "the response covered 2026-12-01..2026-12-09 of a requested 2026-12-01..2027-01-31"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "C1",
+      "kind": "partial_window",
+      "closer": "declare",
+      "would_change": "declaring the served span as the intended population, or re-requesting the full window, could change unknown to pass or fail",
+      "owner": "instrument"
+    },
+    {
+      "id": "C2",
+      "kind": "partial_window",
+      "closer": "declare",
+      "would_change": "declaring the served span as the intended population, or re-requesting the full window, could change unknown to pass or fail",
+      "owner": "instrument"
+    }
+  ],
+  "reviewer": {
+    "id": "reviewer:independent-b",
+    "independent": true
+  },
+  "dispute": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "limits": [
+    "claim verdict covers agreement criteria only; out-of-scope work is listed and excluded",
+    "observation cannot be fail in v0.5: unmeasurable evidence is unknown",
+    "receipt fail describes this record, not the delivered work",
+    "attempt fail describes the obligation to produce evidence, not the delivered work",
+    "a pass cites a negative control that failed; an uncontrolled clean result is unknown",
+    "an attempt outcome of error is never a refusal",
+    "a receipt can hold a silence only as a ruled absence: frozen self-report rule makes silence decidable; there is no fourth verdict state",
+    "a contradiction whose locus is the instrument or the transport is unknown about the reader, never a fail about the artifact",
+    "unknown entries may carry a deadline tied to the decision they feed; a past deadline does not turn unknown into fail",
+    "a count over a growing corpus without a declared read_at is unresolved by construction (locus snapshot_time)",
+    "each criterion states what it did not exercise; a 200 before a mutating call is not evidence about the mutation",
+    "an aggregate declares its rule and denominator, counts unknowns by cause, and returns unknown when the decision flips inside the bound",
+    "the denominator names its source; a denominator smaller than its declared population may not print a clean pass",
+    "a served window below the requested window with no declared filter is a silent truncation: unknown, never pass - absent rows cannot carry an unknown"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-PARTIAL-011",
+  "declared_at": "2026-12-08T09:00:00Z",
+  "scope": {
+    "in_scope": ["C1", "C2"],
+    "out_of_scope": []
+  },
+  "requested_window": { "from": "2026-12-01", "to": "2027-01-31", "units": "hours" },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The price series covers every hour in the requested window at 900-second resolution.",
+      "evidence": { "kind": "third_party", "required_fields": ["deltas_uniform"] },
+      "would_falsify": "a non-uniform delta or a gap between the first and last served timestamp"
+    },
+    {
+      "id": "C2",
+      "statement": "The price series covers every hour in the requested window at 900-second resolution.",
+      "evidence": { "kind": "third_party", "required_fields": ["deltas_uniform"] },
+      "would_falsify": "a non-uniform delta or a gap between the first and last served timestamp"
+    }
+  ],
+  "required_receipt_fields": ["reviewer", "dispute_entry"]
+}

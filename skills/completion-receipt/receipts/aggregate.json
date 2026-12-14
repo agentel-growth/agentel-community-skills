@@ -1,0 +1,372 @@
+{
+  "schema": "settle/completion-receipt@0.9",
+  "receipt_id": "rcpt_05931ab10eef307f",
+  "evaluated_at": "2026-12-05T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10"
+    ],
+    "out_of_scope": [],
+    "excluded_from_verdict": []
+  },
+  "hashes": {
+    "agreement_sha256": "08828e9aba003e51c274d37a3fd68a5adf269e83b8b06ff7dacbe5b215b6c5b8",
+    "delivery_sha256": "bc5729d7774cd31b854759f0593e8142c9bb07c314de1e01c7f18a8081b68ac6",
+    "evidence_sha256": {
+      "ev-g1": "2119e3dc8b9e2aa568ae34e8a8167dcd0d2ae024a2503ad13a6de6de9de5db77"
+    }
+  },
+  "verdicts": {
+    "claim": {
+      "state": "unknown",
+      "basis": "per-criterion precedence fail > unknown > pass over 10 criteria"
+    },
+    "receipt": {
+      "state": "pass",
+      "basis": "all required receipt fields present and no unreported mutation"
+    },
+    "observation": {
+      "state": "pass",
+      "basis": "every supplied observation declares one clock, a closed window, and reproduces"
+    },
+    "attempt": {
+      "state": "unknown",
+      "basis": "obligation not settled, no refusal: C8, C9, C10"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-g1"
+      ],
+      "would_falsify": "one or more mismatched rows in the complete subset",
+      "not_exercised": [
+        "rows 8-10 sit behind a challenge page at one publisher"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-g1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C2",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-g1"
+      ],
+      "would_falsify": "one or more mismatched rows in the complete subset",
+      "not_exercised": [
+        "rows 8-10 sit behind a challenge page at one publisher"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-g1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C3",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-g1"
+      ],
+      "would_falsify": "one or more mismatched rows in the complete subset",
+      "not_exercised": [
+        "rows 8-10 sit behind a challenge page at one publisher"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-g1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C4",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-g1"
+      ],
+      "would_falsify": "one or more mismatched rows in the complete subset",
+      "not_exercised": [
+        "rows 8-10 sit behind a challenge page at one publisher"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-g1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C5",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-g1"
+      ],
+      "would_falsify": "one or more mismatched rows in the complete subset",
+      "not_exercised": [
+        "rows 8-10 sit behind a challenge page at one publisher"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-g1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C6",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-g1"
+      ],
+      "would_falsify": "one or more mismatched rows in the complete subset",
+      "not_exercised": [
+        "rows 8-10 sit behind a challenge page at one publisher"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-g1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C7",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-g1"
+      ],
+      "would_falsify": "one or more mismatched rows in the complete subset",
+      "not_exercised": [
+        "rows 8-10 sit behind a challenge page at one publisher"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-g1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C8",
+      "verdict": "unknown",
+      "evidence_refs": [],
+      "would_falsify": "a challenge page or a session-error body behind a 200",
+      "not_exercised": [],
+      "defect_owner": null,
+      "control": {
+        "state": "not_provided",
+        "ref_id": null
+      },
+      "attempt": {
+        "state": "unknown",
+        "outcome": "error",
+        "access_state": "challenge_page_behind_200",
+        "recorded_at": "2026-12-05T09:30:00Z",
+        "defect_owner": "environment",
+        "basis": "attempt recorded with outcome error (challenge_page_behind_200); a transport problem is not a refusal"
+      }
+    },
+    {
+      "id": "C9",
+      "verdict": "unknown",
+      "evidence_refs": [],
+      "would_falsify": "a challenge page or a session-error body behind a 200",
+      "not_exercised": [],
+      "defect_owner": null,
+      "control": {
+        "state": "not_provided",
+        "ref_id": null
+      },
+      "attempt": {
+        "state": "unknown",
+        "outcome": "error",
+        "access_state": "challenge_page_behind_200",
+        "recorded_at": "2026-12-05T09:30:00Z",
+        "defect_owner": "environment",
+        "basis": "attempt recorded with outcome error (challenge_page_behind_200); a transport problem is not a refusal"
+      }
+    },
+    {
+      "id": "C10",
+      "verdict": "unknown",
+      "evidence_refs": [],
+      "would_falsify": "a challenge page or a session-error body behind a 200",
+      "not_exercised": [],
+      "defect_owner": null,
+      "control": {
+        "state": "not_provided",
+        "ref_id": null
+      },
+      "attempt": {
+        "state": "unknown",
+        "outcome": "error",
+        "access_state": "challenge_page_behind_200",
+        "recorded_at": "2026-12-05T09:30:00Z",
+        "defect_owner": "environment",
+        "basis": "attempt recorded with outcome error (challenge_page_behind_200); a transport problem is not a refusal"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "C8",
+      "kind": "instrument_locus",
+      "closer": "rerun",
+      "would_change": "a retry that produces evidence, or a dated refusal, could change unknown into something decidable",
+      "owner": "environment",
+      "deadline": null
+    },
+    {
+      "id": "C9",
+      "kind": "instrument_locus",
+      "closer": "rerun",
+      "would_change": "a retry that produces evidence, or a dated refusal, could change unknown into something decidable",
+      "owner": "environment",
+      "deadline": null
+    },
+    {
+      "id": "C10",
+      "kind": "instrument_locus",
+      "closer": "rerun",
+      "would_change": "a retry that produces evidence, or a dated refusal, could change unknown into something decidable",
+      "owner": "environment",
+      "deadline": null
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "ship-cut",
+      "value": "0/10",
+      "aggregation_rule": "bound",
+      "denominator": {
+        "value": 10,
+        "rule": "10 rows in the batch; 7 read, 3 unreadable from one publisher",
+        "source": "declared_constant",
+        "read_at": null
+      },
+      "breakdown": {
+        "comparable": 7,
+        "incomparable": 0,
+        "not_checked": 3
+      },
+      "unknown_count": 3,
+      "unknown_by_cause": {
+        "instrument_locus": 3
+      },
+      "bound": [
+        0,
+        0.3
+      ],
+      "decision_cut": 0.2,
+      "verdict": "unknown",
+      "basis": "the decision cut 0.2 lies inside the bound [0, 0.3]: the unknowns decide the answer"
+    },
+    {
+      "id": "ship-cut-listwise",
+      "value": "0/7",
+      "aggregation_rule": "listwise",
+      "denominator": {
+        "value": 10,
+        "rule": "10 rows in the batch; 7 read, 3 unreadable from one publisher",
+        "source": "declared_constant",
+        "read_at": null
+      },
+      "unknown_count": 3,
+      "unknown_by_cause": {
+        "instrument_locus": 3
+      },
+      "verdict": "unknown",
+      "basis": "3 unknown row(s) dropped from the denominator: unbiased only if missingness is MCAR"
+    }
+  ],
+  "reviewer": {
+    "id": "reviewer:independent-b",
+    "independent": true
+  },
+  "dispute": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "limits": [
+    "claim verdict covers agreement criteria only; out-of-scope work is listed and excluded",
+    "observation cannot be fail in v0.5: unmeasurable evidence is unknown",
+    "receipt fail describes this record, not the delivered work",
+    "attempt fail describes the obligation to produce evidence, not the delivered work",
+    "a pass cites a negative control that failed; an uncontrolled clean result is unknown",
+    "an attempt outcome of error is never a refusal",
+    "a receipt can hold a silence only as a ruled absence: frozen self-report rule makes silence decidable; there is no fourth verdict state",
+    "a contradiction whose locus is the instrument or the transport is unknown about the reader, never a fail about the artifact",
+    "unknown entries may carry a deadline tied to the decision they feed; a past deadline does not turn unknown into fail",
+    "a count over a growing corpus without a declared read_at is unresolved by construction (locus snapshot_time)",
+    "each criterion states what it did not exercise; a 200 before a mutating call is not evidence about the mutation",
+    "an aggregate declares its rule and denominator, counts unknowns by cause, and returns unknown when the decision flips inside the bound",
+    "the denominator names its source; a denominator smaller than its declared population may not print a clean pass",
+    "a served window below the requested window with no declared filter is a silent truncation: unknown, never pass - absent rows cannot carry an unknown"
+  ]
+}

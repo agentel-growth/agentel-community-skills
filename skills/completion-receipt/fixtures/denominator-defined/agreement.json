@@ -1,0 +1,70 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-DENOMINATOR-010",
+  "declared_at": "2026-12-07T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "out_of_scope": []
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The exhibit's adjusted measure is reconciled to the comparable GAAP figure.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "caption_used"
+        ]
+      },
+      "would_falsify": "an exhibit whose caption the counter treated as a different measure, dropping it from the population"
+    },
+    {
+      "id": "C2",
+      "statement": "The exhibit's adjusted measure is reconciled to the comparable GAAP figure.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "caption_used"
+        ]
+      },
+      "would_falsify": "an exhibit whose caption the counter treated as a different measure, dropping it from the population"
+    },
+    {
+      "id": "C3",
+      "statement": "The exhibit's adjusted measure is reconciled to the comparable GAAP figure.",
+      "evidence": {
+        "kind": "third_party",
+        "required_fields": [
+          "caption_used"
+        ]
+      },
+      "would_falsify": "an exhibit whose caption the counter treated as a different measure, dropping it from the population"
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "qualifying-periods",
+      "aggregation_rule": "bound",
+      "decision_cut": 0.5,
+      "denominator": {
+        "value": 3,
+        "rule": "exhibits whose caption matched 'Adjusted EBITDA' exactly",
+        "source": "declared_constant"
+      },
+      "breakdown": {
+        "comparable": 3,
+        "incomparable": 0,
+        "not_checked": 0
+      },
+      "population": 12
+    }
+  ],
+  "required_receipt_fields": [
+    "reviewer",
+    "dispute_entry"
+  ]
+}

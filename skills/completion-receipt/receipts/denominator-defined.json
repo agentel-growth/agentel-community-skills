@@ -1,0 +1,166 @@
+{
+  "schema": "settle/completion-receipt@0.9",
+  "receipt_id": "rcpt_a240e515d00ccdb6",
+  "evaluated_at": "2026-12-07T09:00:00Z",
+  "scope": {
+    "in_scope": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "out_of_scope": [],
+    "excluded_from_verdict": []
+  },
+  "hashes": {
+    "agreement_sha256": "ad10a4701bbf6ad9e4f8ce2d1e1eba024ba8516b4807e43b6679ecaa227da56b",
+    "delivery_sha256": "b6c33cc98f307f9a451b46abb7a0a156715ab8f48d7f3d40ff2ad0a0a9931762",
+    "evidence_sha256": {
+      "ev-d1": "5d82959b8a3441fd4f220592d2bc4e498852af85dbd2b12eec28a23421d94beb"
+    }
+  },
+  "verdicts": {
+    "claim": {
+      "state": "pass",
+      "basis": "per-criterion precedence fail > unknown > pass over 3 criteria"
+    },
+    "receipt": {
+      "state": "pass",
+      "basis": "all required receipt fields present and no unreported mutation"
+    },
+    "observation": {
+      "state": "pass",
+      "basis": "every supplied observation declares one clock, a closed window, and reproduces"
+    },
+    "attempt": {
+      "state": "pass",
+      "basis": "every criterion's evidence obligation was settled"
+    }
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-d1"
+      ],
+      "would_falsify": "an exhibit whose caption the counter treated as a different measure, dropping it from the population",
+      "not_exercised": [
+        "nine earlier exhibits print 'Adjusted EBITDA' without the '(2)' suffix and were excluded by exact caption match"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-d1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C2",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-d1"
+      ],
+      "would_falsify": "an exhibit whose caption the counter treated as a different measure, dropping it from the population",
+      "not_exercised": [
+        "nine earlier exhibits print 'Adjusted EBITDA' without the '(2)' suffix and were excluded by exact caption match"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-d1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    },
+    {
+      "id": "C3",
+      "verdict": "pass",
+      "evidence_refs": [
+        "ev-d1"
+      ],
+      "would_falsify": "an exhibit whose caption the counter treated as a different measure, dropping it from the population",
+      "not_exercised": [
+        "nine earlier exhibits print 'Adjusted EBITDA' without the '(2)' suffix and were excluded by exact caption match"
+      ],
+      "defect_owner": null,
+      "control": {
+        "state": "failed_as_expected",
+        "ref_id": "ev-d1"
+      },
+      "attempt": {
+        "state": "pass",
+        "outcome": "obtained",
+        "access_state": null,
+        "recorded_at": null,
+        "defect_owner": null,
+        "basis": "evidence was obtained and is pinned"
+      }
+    }
+  ],
+  "unresolved": [],
+  "aggregates": [
+    {
+      "id": "qualifying-periods",
+      "value": "0/3",
+      "aggregation_rule": "bound",
+      "denominator": {
+        "value": 3,
+        "rule": "exhibits whose caption matched 'Adjusted EBITDA' exactly",
+        "source": "declared_constant",
+        "read_at": null
+      },
+      "population": 12,
+      "breakdown": {
+        "comparable": 3,
+        "incomparable": 0,
+        "not_checked": 0
+      },
+      "unknown_count": 0,
+      "unknown_by_cause": {},
+      "bound": [
+        0,
+        0
+      ],
+      "decision_cut": 0.5,
+      "verdict": "unknown",
+      "basis": "denominator 3 < population 12 (exhibits whose caption matched 'Adjusted EBITDA' exactly); a defined denominator and a truncated one print identically, so the total cannot carry a verdict"
+    }
+  ],
+  "reviewer": {
+    "id": "reviewer:independent-b",
+    "independent": true
+  },
+  "dispute": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "limits": [
+    "claim verdict covers agreement criteria only; out-of-scope work is listed and excluded",
+    "observation cannot be fail in v0.5: unmeasurable evidence is unknown",
+    "receipt fail describes this record, not the delivered work",
+    "attempt fail describes the obligation to produce evidence, not the delivered work",
+    "a pass cites a negative control that failed; an uncontrolled clean result is unknown",
+    "an attempt outcome of error is never a refusal",
+    "a receipt can hold a silence only as a ruled absence: frozen self-report rule makes silence decidable; there is no fourth verdict state",
+    "a contradiction whose locus is the instrument or the transport is unknown about the reader, never a fail about the artifact",
+    "unknown entries may carry a deadline tied to the decision they feed; a past deadline does not turn unknown into fail",
+    "a count over a growing corpus without a declared read_at is unresolved by construction (locus snapshot_time)",
+    "each criterion states what it did not exercise; a 200 before a mutating call is not evidence about the mutation",
+    "an aggregate declares its rule and denominator, counts unknowns by cause, and returns unknown when the decision flips inside the bound",
+    "the denominator names its source; a denominator smaller than its declared population may not print a clean pass",
+    "a served window below the requested window with no declared filter is a silent truncation: unknown, never pass - absent rows cannot carry an unknown"
+  ]
+}

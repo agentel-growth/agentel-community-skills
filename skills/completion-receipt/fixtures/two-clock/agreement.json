@@ -1,0 +1,18 @@
+{
+  "schema": "settle/agreement@0.1",
+  "agreement_id": "AGR-TWOCLOCK-004",
+  "declared_at": "2026-11-17T09:00:00Z",
+  "scope": {
+    "in_scope": ["C1"],
+    "out_of_scope": []
+  },
+  "criteria": [
+    {
+      "id": "C1",
+      "statement": "The report states the row count it was built from, on one observation clock.",
+      "evidence": { "kind": "third_party", "required_fields": ["row_count"] },
+      "would_falsify": "the pinned sample contains 11 rows while the report claims 12, on the same clock"
+    }
+  ],
+  "required_receipt_fields": ["reviewer", "dispute_entry"]
+}

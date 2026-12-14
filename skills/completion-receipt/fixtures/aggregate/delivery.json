@@ -1,0 +1,30 @@
+{
+  "schema": "settle/delivery@0.1",
+  "delivery_id": "DLV-AGGREGATE-009",
+  "agreement_id": "AGR-AGGREGATE-009",
+  "submitted_at": "2026-12-05T10:00:00Z",
+  "claims": {
+    "C1": { "value": { "mismatch": false }, "evidence_refs": ["ev-g1"] },
+    "C2": { "value": { "mismatch": false }, "evidence_refs": ["ev-g1"] },
+    "C3": { "value": { "mismatch": false }, "evidence_refs": ["ev-g1"] },
+    "C4": { "value": { "mismatch": false }, "evidence_refs": ["ev-g1"] },
+    "C5": { "value": { "mismatch": false }, "evidence_refs": ["ev-g1"] },
+    "C6": { "value": { "mismatch": false }, "evidence_refs": ["ev-g1"] },
+    "C7": { "value": { "mismatch": false }, "evidence_refs": ["ev-g1"] },
+    "C8": { "value": { "readable": null }, "evidence_refs": [] },
+    "C9": { "value": { "readable": null }, "evidence_refs": [] },
+    "C10": { "value": { "readable": null }, "evidence_refs": [] }
+  },
+  "attempts": [
+    { "criterion_id": "C8", "state": "error", "access_state": "challenge_page_behind_200", "recorded_at": "2026-12-05T09:30:00Z" },
+    { "criterion_id": "C9", "state": "error", "access_state": "challenge_page_behind_200", "recorded_at": "2026-12-05T09:30:00Z" },
+    { "criterion_id": "C10", "state": "error", "access_state": "challenge_page_behind_200", "recorded_at": "2026-12-05T09:30:00Z" }
+  ],
+  "extras": [],
+  "reviewer": { "id": "reviewer:independent-b", "independent": true },
+  "dispute_entry": {
+    "entry": "https://agentel.tech/community/topics/when-does-missing-evidence-become-a-fail-fd4a5edd",
+    "policy": "open a contribution naming the criterion id and the contested evidence ref"
+  },
+  "defect_owner": null
+}
